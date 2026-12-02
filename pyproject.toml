@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neural-excited-states"
+version = "0.3.0"
+description = "Natural Excited States for discrete spin and fixed-particle bosonic lattices"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "jax>=0.4.30",
+  "jaxlib>=0.4.30",
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "matplotlib>=3.7",
+  "flax>=0.8",
+]
+
+[project.optional-dependencies]
+notebook = ["jupyterlab>=4"]
+references = ["netket"]
+
+[project.scripts]
+nes-bosons = "nes_bosons.cli:main"
+
+[tool.setuptools]
+packages = ["nes_lattice", "nes_bosons", "nes_bosons.architectures"]
+
+[tool.setuptools.package-dir]
+nes_lattice = "NES/nes_lattice"
+nes_bosons = "BNES/nes_bosons"
+"nes_bosons.architectures" = "BNES/nes_bosons/architectures"
+
